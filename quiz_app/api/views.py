@@ -1,5 +1,7 @@
 """API views to create, list, retrieve, update and delete quizzes."""
 
+import logging
+
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -8,6 +10,8 @@ from quiz_app.api.permissions import IsQuizOwner
 from quiz_app.api.serializers import QuizCreatedSerializer, QuizCreateSerializer, QuizSerializer
 from quiz_app.models import Quiz
 from quiz_app.utils import QuizGenerationError, create_quiz_from_url
+
+logger = logging.getLogger(__name__)
 
 
 class QuizListCreateView(generics.ListCreateAPIView):
@@ -28,6 +32,7 @@ class QuizListCreateView(generics.ListCreateAPIView):
         try:
             quiz = create_quiz_from_url(request.user, video_url)
         except QuizGenerationError as error:
+            logger.exception("Quiz generation failed for %s", video_url)
             return Response({"detail": str(error)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
         return Response(QuizCreatedSerializer(quiz).data, status=status.HTTP_201_CREATED)
 

@@ -25,6 +25,8 @@ The frontend is provided separately and talks to this backend via REST.
   - macOS: `brew install ffmpeg`
   - Linux (Debian/Ubuntu): `sudo apt install ffmpeg`
   - Check with: `ffmpeg -version`
+- Recommended: **Deno** (JavaScript runtime used by yt-dlp for YouTube extraction):
+  `winget install --id DenoLand.Deno -e` (Windows) / `brew install deno` (macOS)
 - A free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
 
 ## Installation
@@ -59,7 +61,7 @@ Set at least `DJANGO_SECRET_KEY` and `GEMINI_API_KEY`.
 | `AUTH_COOKIE_SECURE` | `False` | Set to `True` when served via HTTPS |
 | `AUTH_COOKIE_SAMESITE` | `Lax` | SameSite attribute of the auth cookies |
 | `GEMINI_API_KEY` | – | Gemini API key (required for quiz generation) |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini Flash model name |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini Flash model name |
 | `WHISPER_MODEL` | `base` | Whisper model (`tiny`, `base`, `small`, `medium`, `large`, `turbo`) |
 
 Then set up the database and start the server:
